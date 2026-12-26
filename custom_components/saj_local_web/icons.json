@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "event": {
+      "fault": {
+        "default": "mdi:alert-circle-outline"
+      }
+    },
+    "sensor": {
+      "co2_emission_reduction": {
+        "default": "mdi:molecule-co2"
+      },
+      "grid_connected_power": {
+        "default": "mdi:solar-power"
+      },
+      "last_fault": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "pv_power": {
+        "default": "mdi:solar-panel"
+      },
+      "running_state": {
+        "default": "mdi:solar-power",
+        "state": {
+          "error": "mdi:alert",
+          "not_connected": "mdi:lan-disconnect",
+          "sleeping": "mdi:sleep",
+          "upgrading": "mdi:update",
+          "waiting": "mdi:timer-sand"
+        }
+      }
+    }
+  }
+}

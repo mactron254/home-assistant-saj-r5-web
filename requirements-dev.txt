@@ -1,0 +1,11 @@
+# Herramientas de desarrollo. La integración en sí no necesita ninguna librería.
+#
+# El extra "bluetooth" no se usa, pero hace falta: el paquete de pruebas carga
+# habluetooth siempre y solo ahí fija la versión que funciona con él.
+pytest-homeassistant[bluetooth]==2026.12.3
+pytest-cov==7.1.0
+# La versión exacta que exige pytest-homeassistant.
+syrupy==7.0.2
+mypy==2.5.0
+ruff==0.17.8
+yamllint==1.38.0

@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Enter the address of the inverter in your local network. It has to be on, so do it by day.",
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "The IP address of the inverter, such as 192.0.2.10, or its name in the network. You can see it in the router, where it is better to set it as a fixed address."
+        }
+      },
+      "credentials": {
+        "title": "Username and password",
+        "description": "The inverter at {host} asks for a username and a password.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The one you use to open the web page of the inverter.",
+          "password": "The password of that username."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "description": "Enter the new address if the router has given another one to the inverter. It has to be the same inverter, and it has to be on, so do it by day.",
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "The IP address of the inverter, such as 192.0.2.10, or its name in the network."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nothing answers at that address. The inverter turns itself off at night: if there is no sun, try again by day. If there is, check the address and the WiFi of the inverter.",
+      "invalid_auth": "The inverter rejects that username or that password.",
+      "invalid_host": "That address is not valid. Enter only the IP address or the name, such as 192.0.2.10.",
+      "invalid_response": "Something answers at that address, but not like a SAJ R5 inverter. Check the address. If the inverter has just turned on, wait a few minutes.",
+      "invalid_username": "The username cannot have a colon (:).",
+      "unknown": "Unexpected error. The details are in the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This inverter is already configured. If its address had changed, it has been updated.",
+      "unique_id_mismatch": "The inverter that answers at that address is another one, with a different serial number. Nothing has been changed."
+    }
+  },
+  "entity": {
+    "event": {
+      "fault": {
+        "name": "Fault",
+        "state_attributes": {
+          "event_type": {
+            "name": "Type",
+            "state": {
+              "insulation": "Insulation or grounding of the panels",
+              "residual_current": "Leakage current",
+              "grid_outage": "Power cut",
+              "grid_voltage": "Grid voltage out of range",
+              "grid_frequency": "Grid frequency out of range",
+              "temperature": "Inverter too hot or too cold",
+              "pv_input": "Problem in a solar input",
+              "internal": "Internal fault of the inverter"
+            }
+          },
+          "time": {
+            "name": "Time"
+          },
+          "codes": {
+            "name": "Codes"
+          },
+          "descriptions": {
+            "name": "Descriptions"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "bus_voltage": {
+        "name": "Internal DC voltage"
+      },
+      "co2_emission_reduction": {
+        "name": "CO2 avoided"
+      },
+      "device_temperature": {
+        "name": "Internal temperature"
+      },
+      "grid_connected_frequency": {
+        "name": "Grid frequency"
+      },
+      "grid_connected_power": {
+        "name": "Current power"
+      },
+      "last_fault": {
+        "name": "Last fault",
+        "state_attributes": {
+          "category": {
+            "name": "Type",
+            "state": {
+              "insulation": "Insulation or grounding of the panels",
+              "residual_current": "Leakage current",
+              "grid_outage": "Power cut",
+              "grid_voltage": "Grid voltage out of range",
+              "grid_frequency": "Grid frequency out of range",
+              "temperature": "Inverter too hot or too cold",
+              "pv_input": "Problem in a solar input",
+              "internal": "Internal fault of the inverter"
+            }
+          },
+          "codes": {
+            "name": "Codes"
+          },
+          "descriptions": {
+            "name": "Descriptions"
+          }
+        }
+      },
+      "line_current": {
+        "name": "Phase {phase} current"
+      },
+      "line_voltage": {
+        "name": "Phase {phase} voltage"
+      },
+      "pv_current": {
+        "name": "Solar input {input} current"
+      },
+      "pv_power": {
+        "name": "Solar input {input} power"
+      },
+      "pv_string_current": {
+        "name": "Solar input {input} string {string} current"
+      },
+      "pv_voltage": {
+        "name": "Solar input {input} voltage"
+      },
+      "running_state": {
+        "name": "State",
+        "state": {
+          "not_connected": "Not connected",
+          "waiting": "Waiting to start",
+          "normal": "Working",
+          "error": "Fault",
+          "upgrading": "Updating",
+          "sleeping": "Asleep, no sun"
+        }
+      },
+      "today_generated": {
+        "name": "Energy today"
+      },
+      "today_running_time": {
+        "name": "Running time today"
+      },
+      "total_generated": {
+        "name": "Total energy"
+      },
+      "total_running_time": {
+        "name": "Total running time"
+      },
+      "wifi_signal": {
+        "name": "WiFi signal"
+      }
+    }
+  },
+  "exceptions": {
+    "already_configured": {
+      "message": "This inverter is already in another entry of the integration, {name}. Delete one of the two and restart Home Assistant."
+    },
+    "auth_failed": {
+      "message": "The inverter at {host} rejects the username or the password."
+    },
+    "cannot_connect": {
+      "message": "The inverter at {host} does not answer."
+    },
+    "invalid_response": {
+      "message": "The inverter at {host} answers something that is not valid."
+    },
+    "migration_waiting": {
+      "message": "The serial number of the inverter at {host} is needed to finish the update of the integration, but the inverter does not answer. It turns itself off at night: Home Assistant will keep trying."
+    },
+    "wrong_inverter": {
+      "message": "The inverter that answers at {host} is not the configured one."
+    }
+  },
+  "issues": {
+    "wrong_inverter": {
+      "title": "Another inverter answers instead of {name}",
+      "description": "The inverter that answers at {host} has a different serial number, so its data is not used. The router has probably given that address to another device.\n\nFind the current address of {name} in the router, set it as a fixed address, and change it in the integration if it is not {host}. This notice goes away by itself when the right inverter answers."
+    }
+  }
+}

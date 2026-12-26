@@ -1,0 +1,191 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Escribe la dirección del inversor en tu red local. Tiene que estar encendido, así que hazlo de día.",
+        "data": {
+          "host": "Dirección"
+        },
+        "data_description": {
+          "host": "La dirección IP del inversor, como 192.0.2.10, o su nombre en la red. La puedes ver en el router, donde conviene ponerla como fija."
+        }
+      },
+      "credentials": {
+        "title": "Usuario y contraseña",
+        "description": "El inversor de {host} pide un usuario y una contraseña.",
+        "data": {
+          "username": "Usuario",
+          "password": "Contraseña"
+        },
+        "data_description": {
+          "username": "El que usas para entrar en la página web del inversor.",
+          "password": "La contraseña de ese usuario."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar la dirección",
+        "description": "Escribe la dirección nueva si el router le ha dado otra al inversor. Tiene que ser el mismo inversor y estar encendido, así que hazlo de día.",
+        "data": {
+          "host": "Dirección"
+        },
+        "data_description": {
+          "host": "La dirección IP del inversor, como 192.0.2.10, o su nombre en la red."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nadie responde en esa dirección. De noche el inversor se apaga: si no hay sol, inténtalo de día. Si lo hay, comprueba la dirección y la WiFi del inversor.",
+      "invalid_auth": "El inversor rechaza ese usuario o esa contraseña.",
+      "invalid_host": "Esa dirección no es válida. Escribe solo la IP o el nombre, como 192.0.2.10.",
+      "invalid_response": "En esa dirección responde algo, pero no como un inversor SAJ R5. Comprueba la dirección. Si el inversor se acaba de encender, espera unos minutos.",
+      "invalid_username": "El usuario no puede llevar dos puntos (:).",
+      "unknown": "Error inesperado. Los detalles están en el registro de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Este inversor ya está configurado. Si su dirección había cambiado, ya se ha actualizado.",
+      "unique_id_mismatch": "En esa dirección responde otro inversor, con otro número de serie. No se ha cambiado nada."
+    }
+  },
+  "entity": {
+    "event": {
+      "fault": {
+        "name": "Avería",
+        "state_attributes": {
+          "event_type": {
+            "name": "Tipo",
+            "state": {
+              "insulation": "Aislamiento o toma de tierra de las placas",
+              "residual_current": "Fuga de corriente",
+              "grid_outage": "Corte de luz",
+              "grid_voltage": "Tensión de la red fuera de lo normal",
+              "grid_frequency": "Frecuencia de la red fuera de lo normal",
+              "temperature": "Inversor demasiado caliente o demasiado frío",
+              "pv_input": "Problema en una entrada solar",
+              "internal": "Avería interna del inversor"
+            }
+          },
+          "time": {
+            "name": "Hora"
+          },
+          "codes": {
+            "name": "Códigos"
+          },
+          "descriptions": {
+            "name": "Descripciones"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "bus_voltage": {
+        "name": "Tensión interna en continua"
+      },
+      "co2_emission_reduction": {
+        "name": "CO2 evitado"
+      },
+      "device_temperature": {
+        "name": "Temperatura interna"
+      },
+      "grid_connected_frequency": {
+        "name": "Frecuencia de la red"
+      },
+      "grid_connected_power": {
+        "name": "Potencia actual"
+      },
+      "last_fault": {
+        "name": "Última avería",
+        "state_attributes": {
+          "category": {
+            "name": "Tipo",
+            "state": {
+              "insulation": "Aislamiento o toma de tierra de las placas",
+              "residual_current": "Fuga de corriente",
+              "grid_outage": "Corte de luz",
+              "grid_voltage": "Tensión de la red fuera de lo normal",
+              "grid_frequency": "Frecuencia de la red fuera de lo normal",
+              "temperature": "Inversor demasiado caliente o demasiado frío",
+              "pv_input": "Problema en una entrada solar",
+              "internal": "Avería interna del inversor"
+            }
+          },
+          "codes": {
+            "name": "Códigos"
+          },
+          "descriptions": {
+            "name": "Descripciones"
+          }
+        }
+      },
+      "line_current": {
+        "name": "Corriente de la fase {phase}"
+      },
+      "line_voltage": {
+        "name": "Tensión de la fase {phase}"
+      },
+      "pv_current": {
+        "name": "Corriente de la entrada solar {input}"
+      },
+      "pv_power": {
+        "name": "Potencia de la entrada solar {input}"
+      },
+      "pv_string_current": {
+        "name": "Corriente de la entrada solar {input}, cadena {string}"
+      },
+      "pv_voltage": {
+        "name": "Tensión de la entrada solar {input}"
+      },
+      "running_state": {
+        "name": "Estado",
+        "state": {
+          "not_connected": "Sin conexión",
+          "waiting": "Esperando para arrancar",
+          "normal": "Funcionando",
+          "error": "Avería",
+          "upgrading": "Actualizándose",
+          "sleeping": "Dormido, sin sol"
+        }
+      },
+      "today_generated": {
+        "name": "Energía de hoy"
+      },
+      "today_running_time": {
+        "name": "Tiempo en marcha hoy"
+      },
+      "total_generated": {
+        "name": "Energía total"
+      },
+      "total_running_time": {
+        "name": "Tiempo en marcha total"
+      },
+      "wifi_signal": {
+        "name": "Señal WiFi"
+      }
+    }
+  },
+  "exceptions": {
+    "already_configured": {
+      "message": "Este inversor ya está en otra entrada de la integración, {name}. Borra una de las dos y reinicia Home Assistant."
+    },
+    "auth_failed": {
+      "message": "El inversor de {host} rechaza el usuario o la contraseña."
+    },
+    "cannot_connect": {
+      "message": "El inversor de {host} no responde."
+    },
+    "invalid_response": {
+      "message": "El inversor de {host} responde algo que no es válido."
+    },
+    "migration_waiting": {
+      "message": "Falta el número de serie del inversor de {host} para terminar de actualizar la integración, pero el inversor no responde. De noche se apaga: Home Assistant lo seguirá intentando."
+    },
+    "wrong_inverter": {
+      "message": "El inversor que responde en {host} no es el configurado."
+    }
+  },
+  "issues": {
+    "wrong_inverter": {
+      "title": "Responde otro inversor en lugar de {name}",
+      "description": "El inversor que responde en {host} tiene otro número de serie, así que sus datos no se usan. Lo más probable es que el router haya dado esa dirección a otro aparato.\n\nBusca en el router la dirección actual de {name}, ponla como fija y cámbiala en la integración si no es {host}. Este aviso desaparece solo cuando responda el inversor correcto."
+    }
+  }
+}

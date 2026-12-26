@@ -1,0 +1,19 @@
+{
+  "domain": "saj_local_web",
+  "name": "SAJ Local Web",
+  "categories": ["energy.solar_batteries"],
+  "codeowners": ["@mactron254"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "dhcp": [
+    {
+      "registered_devices": true
+    }
+  ],
+  "documentation": "https://github.com/mactron254/home-assistant-saj-r5-web",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mactron254/home-assistant-saj-r5-web/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

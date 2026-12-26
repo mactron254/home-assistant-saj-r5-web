@@ -1,0 +1,71 @@
+# Configuración de las herramientas de desarrollo. La integración no se instala
+# como paquete de Python: Home Assistant la carga desde custom_components.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:respx"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["custom_components/saj_local_web"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if TYPE_CHECKING:"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["custom_components", "tests"]
+strict = true
+explicit_package_bases = true
+enable_error_code = ["deprecated", "explicit-override", "ignore-without-code", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+# Ni el paquete oficial de pruebas ni astral (que ya trae Home Assistant) publican
+# sus tipos.
+module = ["astral.*", "pytest_homeassistant.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py314"
+# La versión original del propietario no se toca, y el grafo se genera solo.
+extend-exclude = ["Mi integracion ", "graphify-out"]
+
+[tool.ruff.lint]
+# Las mismas familias de reglas que usa Home Assistant.
+select = [
+  "A001", "ASYNC", "B", "BLE", "C", "COM818", "D", "DTZ003", "DTZ004", "DTZ011",
+  "E", "F", "FLY", "FURB", "G", "I", "ICN", "INP", "ISC", "LOG", "N", "PERF",
+  "PGH", "PIE", "PL", "PT", "PTH", "PYI", "RET", "RSE", "RUF", "S", "SIM", "SLF",
+  "SLOT", "T10", "T20", "TC", "TID", "TRY", "UP", "W",
+]
+ignore = [
+  "ASYNC109",
+  "COM812",
+  "D203",
+  "D213",
+  "E501",
+  "PLR0913",
+  "PLR2004",
+  "RUF001",
+  "TC001",
+  "TC002",
+  "TC003",
+  "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Los fixtures de pytest llegan por nombre: da igual cuántos sean.
+"tests/**" = ["PLR0917", "S101", "S105", "S106", "SLF001"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components", "homeassistant"]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

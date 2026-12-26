@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+graphify-out/
+Mi integracion */

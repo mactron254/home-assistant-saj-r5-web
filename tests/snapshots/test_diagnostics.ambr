@@ -1,0 +1,75 @@
+# serializer version: 1
+# name: test_asleep_since_the_start
+  dict({
+    'data': dict({
+      'last_fault': None,
+      'new_faults': list([
+      ]),
+      'running_state': 'sleeping',
+      'values': dict({
+        'grid_connected_power': 0,
+        'pv1_power': 0,
+        'pv2_power': 0,
+        'pv3_power': 0,
+      }),
+    }),
+    'entry_version': 2,
+    'inverter': None,
+    'last_error': None,
+    'last_update_success': True,
+    'update_interval_seconds': 120.0,
+    'uses_credentials': True,
+  })
+# ---
+# name: test_awake
+  dict({
+    'data': dict({
+      'last_fault': dict({
+        'codes': list([
+          11,
+        ]),
+        'time': '2026-11-28T16:22:25',
+      }),
+      'new_faults': list([
+      ]),
+      'running_state': 'normal',
+      'values': dict({
+        'bus_voltage': 659.2,
+        'co2_emission_reduction': 15603.5,
+        'device_temperature': 30.4,
+        'grid_connected_frequency': 49.99,
+        'grid_connected_power': 993.0,
+        'line1_current': 1.67,
+        'line1_voltage': 236.5,
+        'line2_current': 1.67,
+        'line2_voltage': 244.2,
+        'line3_current': 1.69,
+        'line3_voltage': 239.2,
+        'pv1_current': 3.66,
+        'pv1_power': 755.1,
+        'pv1_voltage': 206.3,
+        'pv2_current': 1.25,
+        'pv2_power': 262.4,
+        'pv2_voltage': 209.9,
+        'today_generated': 0.5,
+        'today_running_time': 2.1,
+        'total_generated': 19877.09,
+        'total_running_time': 17266.8,
+        'wifi_signal': -62,
+      }),
+    }),
+    'entry_version': 2,
+    'inverter': dict({
+      'display_firmware': '1.030',
+      'master_firmware': '3.063',
+      'model': 'R5',
+      'serial_number': '**REDACTED**',
+      'slave_firmware': '3.063',
+      'wifi_firmware': '0.991',
+    }),
+    'last_error': None,
+    'last_update_success': True,
+    'update_interval_seconds': 30.0,
+    'uses_credentials': True,
+  })
+# ---

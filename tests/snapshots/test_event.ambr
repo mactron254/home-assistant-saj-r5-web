@@ -1,0 +1,90 @@
+# serializer version: 1
+# name: test_event[event.saj_r5_fault-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <EventEntityCapabilityAttribute.EVENT_TYPES: 'event_types'>: list([
+        'insulation',
+        'residual_current',
+        'grid_outage',
+        'grid_voltage',
+        'grid_frequency',
+        'temperature',
+        'pv_input',
+        'internal',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('saj_local_web', 'R5X0000J0000X00001')]>,
+    'disabled_by': None,
+    'domain': 'event',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'event.saj_r5_fault',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Fault',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Fault',
+    'platform': 'saj_local_web',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'fault',
+    'unique_id': 'R5X0000J0000X00001_fault',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_event[event.saj_r5_fault-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      'codes': list([
+        24,
+        25,
+        26,
+        73,
+        74,
+        75,
+      ]),
+      'descriptions': list([
+        'Master Phase1 No Grid Error',
+        'Master Phase2 No Grid Error',
+        'Master Phase3 No Grid Error',
+        'Slave Phase1 No Grid Error',
+        'Slave Phase2 No Grid Error',
+        'Slave Phase3 No Grid Error',
+      ]),
+      <EventEntityStateAttribute.EVENT_TYPE: 'event_type'>: 'grid_outage',
+      <EventEntityCapabilityAttribute.EVENT_TYPES: 'event_types'>: list([
+        'insulation',
+        'residual_current',
+        'grid_outage',
+        'grid_voltage',
+        'grid_frequency',
+        'temperature',
+        'pv_input',
+        'internal',
+      ]),
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'SAJ R5 Fault',
+      'time': '2026-11-28T14:35:53-08:00',
+    }),
+    'context': <ANY>,
+    'entity_id': 'event.saj_r5_fault',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2026-06-15T19:10:30.000+00:00',
+  })
+# ---

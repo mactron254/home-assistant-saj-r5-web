@@ -1,0 +1,123 @@
+# Home Assistant only grades its own integrations: this is the same list of rules, as a
+# self-assessment. hassfest does not read this file in a custom integration.
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration has no actions.
+  appropriate-polling:
+    status: done
+    comment: |
+      Every 30 seconds, and every 2 minutes while the inverter sleeps. The WiFi signal and
+      the fault log, every 10 minutes.
+  brands:
+    status: done
+    comment: |
+      The images are in the brand folder of the integration, where Home Assistant looks for
+      the ones of custom integrations.
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no dependencies. The client of the inverter is part of it.
+  docs-actions:
+    status: exempt
+    comment: The integration has no actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration has no conditions.
+  docs-high-level-description: todo
+  docs-installation-instructions: todo
+  docs-removal-instructions: todo
+  docs-triggers:
+    status: exempt
+    comment: The integration has no triggers.
+  entity-event-setup:
+    status: exempt
+    comment: The entities only follow the coordinator, which CoordinatorEntity takes care of.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup:
+    status: done
+    comment: |
+      If the inverter does not answer by night, the integration starts with what it saved,
+      because the inverter turns itself off when there is no sun.
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: The integration has no actions, and its entities can only be read.
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: The integration has no options.
+  docs-installation-parameters: todo
+  entity-unavailable:
+    status: done
+    comment: |
+      With one exception, on purpose. The inverter runs on solar power, so every night it
+      turns itself off and stops answering, and that is not a failure. While the sun is
+      lower than 10 degrees, an inverter that does not answer is shown as asleep: the power
+      is 0 W, the energy and the other counters keep their last value, and the state and the
+      last fault can still be seen. All of that is still true without asking the inverter.
+      What cannot be known, as voltages, currents and temperature, is unavailable. With the
+      sun higher than that, everything is unavailable after three failures in a row.
+  integration-owner: done
+  log-when-unavailable:
+    status: done
+    comment: |
+      Once when it stops answering and once when it is back. When it goes to sleep and when
+      it wakes up there are other messages, also once.
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: |
+      Nothing that the inverter sends to the network tells that it is one. Its MAC address
+      only has the maker of its WiFi module, Espressif, which is in many other devices.
+  discovery-update-info:
+    status: done
+    comment: |
+      The address of an inverter that is already configured is updated by DHCP, which knows
+      it by its MAC address.
+  docs-data-update: todo
+  docs-examples: todo
+  docs-known-limitations: todo
+  docs-supported-devices: todo
+  docs-supported-functions: todo
+  docs-troubleshooting: todo
+  docs-use-cases: todo
+  dynamic-devices:
+    status: exempt
+    comment: Each config entry is one inverter, which is its only device.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: Each config entry is one inverter, which is its only device.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The integration has no dependencies. Its own client uses asyncio.
+  inject-websession: done
+  strict-typing:
+    status: done
+    comment: |
+      Checked with mypy --strict. The list of strictly typed integrations of Home Assistant
+      is only for its own ones.
