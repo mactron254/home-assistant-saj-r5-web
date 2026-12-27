@@ -27,6 +27,9 @@
           "upgrading": "mdi:update",
           "waiting": "mdi:timer-sand"
         }
+      },
+      "total_pv_power": {
+        "default": "mdi:solar-panel-large"
       }
     }
   }

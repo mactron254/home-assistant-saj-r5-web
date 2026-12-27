@@ -38,6 +38,7 @@ def test_status(status_csv: str) -> None:
         "pv2_voltage": 209.9,
         "pv2_current": 1.25,
         "pv2_power": 262.4,
+        "total_pv_power": 1017.5,
         "grid_connected_power": 993,
         "grid_connected_frequency": 49.99,
         "line1_voltage": 236.5,
@@ -64,6 +65,30 @@ def test_status_with_every_channel(status_csv: str) -> None:
         values[f"pv{pv}_strcurr{string}"] for pv in (1, 2, 3) for string in range(1, 5)
     ] == [(100 + i) / 100 for i in range(11, 23)]
     assert values["pv3_power"] == 12.0
+    assert values["total_pv_power"] == 34.7  # 11.1 + 11.6 + 12.0
+
+
+@pytest.mark.parametrize(
+    ("fields", "total"),
+    [
+        pytest.param({}, 1017.5, id="two inputs"),
+        pytest.param({7: "65535", 8: "65535"}, 755.1, id="only the first one"),
+        pytest.param({5: "65535", 6: "65535"}, 262.4, id="only the second one"),
+        pytest.param({6: "0", 8: "0"}, 0, id="no current"),
+        pytest.param(dict.fromkeys(range(5, 9), "65535"), None, id="no inputs"),
+        pytest.param({7: "65535"}, None, id="an input without voltage"),
+        pytest.param({8: "65535"}, None, id="an input without current"),
+        pytest.param({6: "20001"}, None, id="an input with an impossible current"),
+        pytest.param({9: "2000"}, None, id="a third input without current"),
+    ],
+)
+def test_status_total_solar_power(
+    status_csv: str, fields: dict[int, str], total: float | None
+) -> None:
+    """It adds the inputs that there are, and never leaves one of them out."""
+    values = parse_status(replace_fields(status_csv, fields)).values
+
+    assert values.get("total_pv_power") == total
 
 
 @pytest.mark.parametrize(
@@ -116,6 +141,7 @@ def test_status_leaves_out_impossible_values(
     del expected[key]
     if key.startswith("pv1"):
         del expected["pv1_power"]
+        del expected["total_pv_power"]
 
     assert parse_status(replace_fields(status_csv, {index: text})).values == expected
 

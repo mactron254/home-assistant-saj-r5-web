@@ -42,7 +42,13 @@ TOLERATED_FAILURES = 2
 SLEEP_ELEVATION = 10
 
 # Zero while the inverter sleeps, even the ones of inputs that it does not have.
-_POWERS = ("grid_connected_power", "pv1_power", "pv2_power", "pv3_power")
+_POWERS = (
+    "grid_connected_power",
+    "total_pv_power",
+    "pv1_power",
+    "pv2_power",
+    "pv3_power",
+)
 
 type SajConfigEntry = ConfigEntry[SajCoordinator]
 

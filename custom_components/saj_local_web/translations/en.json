@@ -154,6 +154,9 @@
       "total_generated": {
         "name": "Total energy"
       },
+      "total_pv_power": {
+        "name": "Total solar power"
+      },
       "total_running_time": {
         "name": "Total running time"
       },

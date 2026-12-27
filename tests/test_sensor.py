@@ -171,6 +171,7 @@ async def test_asleep(
         "grid_connected_power": "0",
         "pv1_power": "0",
         "pv2_power": "0",
+        "total_pv_power": "0",
         "running_state": "sleeping",
         "last_fault": "2026-11-29T00:22:25+00:00",
     }
@@ -219,7 +220,13 @@ async def test_missing_value(
     )
     await poll(hass, noon)
     assert states(hass) == before | dict.fromkeys(
-        ("device_temperature", "pv2_current", "pv2_power", "line3_voltage"),
+        (
+            "device_temperature",
+            "pv2_current",
+            "pv2_power",
+            "total_pv_power",
+            "line3_voltage",
+        ),
         STATE_UNKNOWN,
     )
 
@@ -256,6 +263,7 @@ async def test_single_phase_with_one_solar_input(
 
     await setup_entry(hass, mock_config_entry)
     assert channels(hass) == its_channels
+    assert states(hass)["total_pv_power"] == states(hass)["pv1_power"] == "755.1"
 
     await go_to_sleep(hass, freezer, mock_inverter)
     assert channels(hass) == its_channels
@@ -285,10 +293,12 @@ async def test_channel_that_appears_later(
         "pv3_voltage": "200.0",
         "pv3_current": "1.5",
     }
+    assert states(hass)["total_pv_power"] == "1317.5"
 
     mock_inverter.set_status()
     await poll(hass, noon)
     assert {states(hass)[key] for key in pv3} == {STATE_UNKNOWN}
+    assert states(hass)["total_pv_power"] == "1017.5"
 
     # Home Assistant rejects a sensor that is added twice, with an error in the log.
     assert not [record for record in caplog.records if record.levelname == "ERROR"]
@@ -334,6 +344,7 @@ async def test_start_asleep_without_the_registry(
     assert states(hass) == {
         **dict.fromkeys(COUNTERS, STATE_UNKNOWN),
         "grid_connected_power": "0",
+        "total_pv_power": "0",
         "grid_connected_frequency": STATE_UNAVAILABLE,
         "device_temperature": STATE_UNAVAILABLE,
         "running_state": "sleeping",
@@ -344,6 +355,56 @@ async def test_start_asleep_without_the_registry(
     await poll_at(hass, freezer, NEXT_MORNING)
     assert channels(hass) == ITS_CHANNELS
     assert states(hass)["pv2_power"] == "262.4"
+    assert states(hass)["total_pv_power"] == "1017.5"
+
+
+# Total solar power
+
+
+async def test_no_solar_inputs(
+    hass: HomeAssistant,
+    noon: FrozenDateTimeFactory,
+    mock_config_entry: MockConfigEntry,
+    mock_inverter: MockInverter,
+) -> None:
+    """Without inputs there is nothing to add, which is not the same as 0 W."""
+    mock_inverter.set_status(
+        **{
+            f"pv{pv}_{kind}": MISSING
+            for pv in (1, 2)
+            for kind in ("voltage", "current")
+        }
+    )
+
+    await setup_entry(hass, mock_config_entry)
+
+    assert states(hass)["total_pv_power"] == STATE_UNKNOWN
+    assert states(hass)["grid_connected_power"] == "993.0"
+
+
+@pytest.mark.parametrize("asleep", [False, True])
+async def test_update_from_a_version_without_a_sensor(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    mock_config_entry: MockConfigEntry,
+    mock_inverter: MockInverter,
+    asleep: bool,
+) -> None:
+    """A new sensor appears after the update, at any time, and the rest is the same."""
+    freezer.move_to(NOON)
+    old_sensors = [item for item in SENSORS if item.key != "total_pv_power"]
+    with patch("custom_components.saj_local_web.sensor.SENSORS", old_sensors):
+        await setup_entry(hass, mock_config_entry)
+        if asleep:
+            await go_to_sleep(hass, freezer, mock_inverter)
+        before = states(hass)
+        assert "total_pv_power" not in before
+        assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
+
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert states(hass) == before | {"total_pv_power": "0" if asleep else "1017.5"}
 
 
 # Last fault

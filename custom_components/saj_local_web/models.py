@@ -182,12 +182,7 @@ def parse_status(raw: str) -> SajStatus:
         if values.get(f"today_{name}", 0) > values.get(f"total_{name}", inf):
             raise SajResponseError(f"today_{name} is greater than total_{name}")
 
-    for pv in (1, 2, 3):
-        voltage = values.get(f"pv{pv}_voltage")
-        current = values.get(f"pv{pv}_current")
-        if voltage is not None and current is not None:
-            values[f"pv{pv}_power"] = round(voltage * current, 1)
-
+    _add_solar_power(values)
     states = list(RunningState)
     return SajStatus(
         running_state=states[state] if 0 <= state < len(states) else None,
@@ -257,6 +252,24 @@ def parse_faults(raw: str) -> list[SajFault]:
         )
         for group in reversed(groups)
     ]
+
+
+def _add_solar_power(values: dict[str, float]) -> None:
+    """Add the power of each solar input, and of all of them."""
+    inputs = 0
+    powers: list[float] = []
+    for pv in (1, 2, 3):
+        voltage = values.get(f"pv{pv}_voltage")
+        current = values.get(f"pv{pv}_current")
+        if voltage is None and current is None:
+            continue
+        inputs += 1
+        if voltage is not None and current is not None:
+            power = values[f"pv{pv}_power"] = round(voltage * current, 1)
+            powers.append(power)
+    # Without one of the inputs, the sum would look like a drop in the production.
+    if powers and len(powers) == inputs:
+        values["total_pv_power"] = round(sum(powers), 1)
 
 
 def _split(raw: str, count: int) -> list[str]:

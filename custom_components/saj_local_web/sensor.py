@@ -53,6 +53,16 @@ SENSORS: tuple[SajSensorEntityDescription, ...] = (
         suggested_display_precision=0,
         available_asleep=True,
     ),
+    # What the panels give, before the losses of the inverter.
+    SajSensorEntityDescription(
+        key="total_pv_power",
+        translation_key="total_pv_power",
+        device_class=SensorDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        available_asleep=True,
+    ),
     SajSensorEntityDescription(
         key="today_generated",
         translation_key="today_generated",
