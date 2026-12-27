@@ -197,5 +197,17 @@ por día del mes. `t=3`: fecha y kWh/100 por mes del año. `t=4`: año y kWh/100
 
 ## Horario observado
 
-El 2026-12-26 empezó a producir hacia las 9:06, unos 30-50 min después de amanecer.
-Falta medir a qué altura del sol se apaga al anochecer.
+Visto en dos anocheceres y dos amaneceres de diciembre (alturas del sol aproximadas):
+
+- **Al amanecer** contesta por primera vez con el sol un poco por debajo del horizonte. Da una
+  sola lectura con `not_connected` y **todos los contadores a 0, también los totales**. Pasa a
+  `waiting` con los totales buenos y lo de hoy a 0, y a `normal` unos 50 min después, con el
+  sol a unos 6 grados.
+- **El segundo amanecer** contestó unos 8 min antes de salir el sol, calló otros 8 min y volvió.
+  Pasó a `normal`, con 70 W, unos 23 min después de salir el sol.
+- **Al anochecer** la potencia baja poco a poco. Con el sol a 1 grado pasa a `waiting`, con
+  0 W y todos los contadores bien.
+- **No se apaga de golpe**: unos 10 min después dejó de contestar durante 3 min y volvió en
+  `waiting`. Por eso el estado puede pasar un par de veces entre `waiting` y `sleeping`.
+- Con el sol a más de 1 grado siempre contestó. Los 10 grados que usa el
+  coordinador dejan margen para días oscuros o tejados con sombra.

@@ -455,7 +455,8 @@ async def test_wakes_up(
     await poll_at(hass, freezer, NEXT_DAWN)
     assert states(hass) == ASLEEP | {"today_generated": "0"}
 
-    # It turns on: first it answers anything, then it waits for the grid.
+    # It turns on: first it answers anything, then with every counter at zero, and then
+    # it waits for the sun with the real ones. The last two are what a real R5 does.
     mock_inverter.awake = True
     good = mock_inverter.pages[INFO]
     mock_inverter.pages[INFO] = ""
@@ -464,11 +465,19 @@ async def test_wakes_up(
 
     mock_inverter.pages[INFO] = good
     mock_inverter.set_status(
-        running_state=1, grid_connected_power=0, total_generated=0, today_generated=0
+        running_state=0, grid_connected_power=0, total_generated=0, today_generated=0
     )
     mock_inverter.requests.clear()
     await poll(hass, freezer, seconds=120)
     assert mock_inverter.requests == [INFO, STATUS, WIFI, LOG]
+    assert states(hass) == AWAKE | {
+        "running_state": "not_connected",
+        "today_generated": "0",
+        "grid_connected_power": "0.0",
+    }
+
+    mock_inverter.set_status(running_state=1, grid_connected_power=0, today_generated=0)
+    await poll(hass, freezer)
     assert states(hass) == AWAKE | {
         "running_state": "waiting",
         "today_generated": "0",
