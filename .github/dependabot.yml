@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Only the actions. The versions of requirements-dev.txt go together with the one of
+  # Home Assistant, which is changed by hand along with hacs.json and the README.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
