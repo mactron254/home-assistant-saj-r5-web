@@ -378,20 +378,58 @@ Con el inversor real, solo leyendo y con el código final:
 
 - Alta desde el asistente, lecturas cada 30 s y tareas lentas cada 10 min, sin ningún fallo
   de lectura en `status/status.php`. Respuestas de 0,2-0,3 s, y a veces de 1 a 3,3 s.
+- El despertar, sacado del historial que guardó la versión 1 esa misma mañana: **no repite la
+  energía de ayer**. Da una lectura con `not_connected` y todo a cero, también los totales;
+  luego `waiting` con los totales buenos y lo de hoy a cero; y `normal` unos 50 min después.
+  El filtro no hace caso de los dos primeros estados, así que ese cero no llega a HA.
 - Una vez contestó a `wifi.php` con los 35 campos de `status/status.php`. Se descartó, y la
   señal WiFi se vuelve a pedir a los 10 min.
+- El anochecer: `normal`, luego `waiting` con 0 W y, cuando deja de contestar, `sleeping` al
+  tercer fallo. Las energías se conservan. El inversor volvió una vez en `waiting` antes de
+  dormirse del todo, y la integración lo siguió sin problemas.
+- Arranque con el inversor ya dormido: carga en unos 7 s con las energías, 0 W y la última
+  avería. Un reinicio de Home Assistant de noche no pierde nada.
+- El umbral de 10 grados se queda: se durmió con el sol por debajo del horizonte. El detalle
+  está en `REFERENCIA_INVERSOR.md`, "Horario observado".
 
-Sin probar:
+- El primer despertar con la versión nueva, visto el 2026-12-27 en el historial de Home
+  Assistant del usuario: a medianoche lo de hoy pasa a 0 con el inversor dormido, y al
+  despertar no vuelve la energía de ayer ni aparece ningún total a 0. Lo de hoy y el total
+  subieron lo mismo (0,22 kWh), y las estadísticas por horas, sin ningún salto.
 
-- **Anochecer, dormir y arrancar dormido con el inversor real**: observación en marcha.
-- **El despertar real**: qué enseña el inversor en los primeros minutos. Si repite la energía
-  de ayer más de 5 min con el estado `normal`, se aceptaría como de hoy.
-- **La actualización desde la v1 con una copia de la instalación del usuario**: no la ha
-  dado todavía. Con una instalación inventada, de día y de noche, las 20 entidades
-  conservan su `entity_id` y su personalización.
+En la instalación real del usuario (actualizada por él desde el Marketplace, y comprobada solo
+leyendo):
+
+- La entrada carga, con un solo dispositivo y 25 entidades, todas con el ID nuevo. Las que ya
+  existían conservan su `entity_id`, de día todas tienen valor y no hay avisos ni errores.
+- Los valores coinciden con los del observador, y las estadísticas siguen sin salto.
+- **Se confirma el fallo de la versión 1**: aquel cero de cada mañana sumaba de golpe toda la
+  energía de la vida del inversor. Pasó 131 de 195 días y dejó unos 2,7 millones de kWh falsos
+  en las estadísticas de la energía total. La versión nueva no lo repite, pero **lo ya
+  guardado no se corrige solo**. Contarlo en el CHANGELOG, con cómo arreglarlo a mano.
+- Con permiso del usuario se corrigieron la energía total, el CO2 y el tiempo en marcha
+  total: 140 ajustes en cada uno con `recorder/adjust_sum_statistics`, y ahora lo sumado
+  coincide con el contador. En `today_generated` la versión 1 dejó días negativos, porque
+  restaba al volver a cero; eso no se ha tocado.
+
+Publicado el 2026-12-26 por petición directa del usuario, para probarlo desde Home Assistant:
+repositorio público `mactron254/home-assistant-saj-r5-web`, rama `main`, sin versiones
+(*releases*), sin README y sin flujos. Los commits usan el correo anónimo de GitHub.
 
 Lo que debe saber la fase 6:
 
+- **Sensor nuevo, pedido por el usuario el 2026-12-27: potencia solar total.** Clave
+  `total_pv_power`, nombres `Potencia solar total` y `Total solar power`. Es la suma de las
+  `pvN_power` de las entradas que existen, en W, `MEASUREMENT`, activado por defecto y sin
+  categoría. No es lo mismo que `grid_connected_power`, que es lo que sale del inversor hacia
+  la red, ya con sus pérdidas: con la muestra de `status.csv` son unos 1017 W y 993 W.
+  - Se calcula en `parse_status`, junto a las `pvN_power`. Una entrada sin tensión ni
+    corriente no existe y no cuenta. Si a una que existe le falta uno de los dos datos, esa
+    lectura no da total, para no enseñar una suma a medias. Sin ninguna entrada, tampoco.
+  - Dormido vale 0: añadir la clave a `_POWERS` y `available_asleep=True`.
+  - Va en `SENSORS`, no en los canales: se crea siempre, también al arrancar de noche.
+- El repositorio ya existe y es público: falta el README, el CHANGELOG, los flujos, los temas
+  (*topics*) y la primera versión. El Marketplace instala ahora desde `main`.
 - Reglas de documentación pendientes: `docs-high-level-description`,
   `docs-installation-instructions`, `docs-removal-instructions`,
   `docs-installation-parameters`, `docs-data-update`, `docs-examples`,
@@ -402,6 +440,35 @@ Lo que debe saber la fase 6:
   invierno un corte de día parecerá sueño; que una mañana muy oscura puede salir "no
   disponible" hasta que el inversor encienda; y que la hora de las averías es la del inversor.
 
+#### Concretado en la fase 6
+
+- **Potencia solar total** (`total_pv_power`): como estaba diseñada. Con el inversor real, 472,6 W
+  de las placas y 462 W entregados. Aparece también en instalaciones que ya existían, de día y
+  de noche.
+- El propietario decidió dejar el nombre `Potencia actual` (2026-12-27). El README explica en qué
+  se diferencia de la nueva.
+- **Documentación**: `README.md` y `CHANGELOG.md` en inglés, `README.es.md` y `CHANGELOG.es.md` en
+  español. Las 11 reglas pendientes están en `done`: 42 cumplidas y 12 que no aplican.
+- **`tests/test_docs.py` comprueba la documentación contra el código**, en los dos idiomas:
+  nombres de entidades, estados, tipos de avería, campos y errores del formulario, enlaces y
+  versiones. También ejecuta las cuatro automatizaciones de ejemplo. Si se cambia un nombre en
+  `translations/`, hay que cambiarlo en los README.
+- Los nombres de los menús de Home Assistant salen de sus propios textos (interfaz
+  `20261125.7`), no de memoria. HACS viene ahora dentro de Home Assistant como "Marketplace".
+- **Flujos**: `checks.yaml` (`ruff`, `mypy`, `pytest` con 100 % de cobertura) y `validate.yaml`
+  (`hassfest` y HACS, también cada lunes). Las acciones van fijadas por su commit, menos la de
+  HACS: su última versión es de 2022 y su documentación pide la rama `main`.
+- **Dependabot** solo vigila las acciones. Las versiones de `requirements-dev.txt` van con la de
+  Home Assistant y se cambian a mano, junto con `hacs.json`, los README y los CHANGELOG.
+
+Para publicar otra versión:
+
+1. Cambiar `version` en `manifest.json` y añadir el apartado en los dos CHANGELOG, con la misma
+   versión y la misma fecha. `test_versions` avisa si no coinciden.
+2. Subir a `main` y esperar a que los flujos estén en verde.
+3. Crear la versión en GitHub con una etiqueta igual a `version`, sin `v` delante. El
+   Marketplace la ofrece a todo el que tenga la integración instalada.
+
 ## Fases
 
 | Fase | Contenido | Estado |
@@ -411,8 +478,8 @@ Lo que debe saber la fase 6:
 | 2 | `counters.py`, `coordinator.py`, `entity.py`, `__init__.py` (alta y baja) y pruebas | hecha (2026-12-26) |
 | 3 | `config_flow.py`, migración v1 -> v2, traducciones y pruebas | hecha (2026-12-26) |
 | 4 | `sensor.py`, `event.py`, `diagnostics.py`, iconos, logo y pruebas | hecha (2026-12-26) |
-| 5 | Cobertura > 95 %, `mypy --strict`, `ruff`, hassfest, prueba con el inversor real y revisión | en curso (2026-12-26) |
-| 6 | README (es/en), CHANGELOG, flujos de GitHub y publicación con permiso | pendiente |
+| 5 | Cobertura > 95 %, `mypy --strict`, `ruff`, hassfest, prueba con el inversor real y revisión | hecha (2026-12-26) |
+| 6 | README (es/en), CHANGELOG, flujos de GitHub y publicación con permiso | hecha (2026-12-27) |
 
 ### Condiciones para cerrar cualquier fase
 

@@ -27,9 +27,9 @@ rules:
   docs-conditions:
     status: exempt
     comment: The integration has no conditions.
-  docs-high-level-description: todo
-  docs-installation-instructions: todo
-  docs-removal-instructions: todo
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
   docs-triggers:
     status: exempt
     comment: The integration has no triggers.
@@ -55,7 +55,7 @@ rules:
   docs-configuration-parameters:
     status: exempt
     comment: The integration has no options.
-  docs-installation-parameters: todo
+  docs-installation-parameters: done
   entity-unavailable:
     status: done
     comment: |
@@ -89,13 +89,13 @@ rules:
     comment: |
       The address of an inverter that is already configured is updated by DHCP, which knows
       it by its MAC address.
-  docs-data-update: todo
-  docs-examples: todo
-  docs-known-limitations: todo
-  docs-supported-devices: todo
-  docs-supported-functions: todo
-  docs-troubleshooting: todo
-  docs-use-cases: todo
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
   dynamic-devices:
     status: exempt
     comment: Each config entry is one inverter, which is its only device.
